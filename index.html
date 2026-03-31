@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>my favorite mug</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barriecito&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="welcome-screen" id="welcome-screen">
+    <div class="welcome-card">
+      <h2>WELCOME</h2>
+      <p class="welcome-prompt" id="welcome-prompt">press any key to continue</p>
+      <div class="welcome-name hidden" id="welcome-name-step">
+        <label for="welcome-name">What is your name?</label>
+        <input id="welcome-name" type="text" placeholder="Type your name here">
+      </div>
+      <button class="primary-button hidden" id="welcome-continue" type="button">Continue</button>
+      <div class="welcome-question hidden" id="welcome-question">
+        <p>Are you a mug enthusiast?</p>
+        <div class="welcome-actions" id="welcome-actions">
+          <button class="primary-button welcome-button" id="welcome-yes" type="button">Yes! I love mugs!</button>
+          <button class="ghost-button welcome-button" id="welcome-no" type="button">No</button>
+        </div>
+      </div>
+      <div class="welcome-followup hidden" id="welcome-followup">
+        <img class="welcome-followup-image" src="cry.jpg" alt="crying mug reaction">
+        <label for="why-no">why :(</label>
+        <textarea id="why-no" rows="4" placeholder="tell me why..."></textarea>
+        <div class="welcome-followup-actions">
+          <button class="ghost-button" id="submit-why" type="button">submit</button>
+          <button class="ghost-button" id="leave-page" type="button">leave the page</button>
+          <button class="primary-button" id="continue-home" type="button">look at some mugs anyways</button>
+        </div>
+      </div>
+    </div>
+    <div class="welcome-transition hidden" id="welcome-transition">
+      <img id="welcome-transition-image" src="" alt="">
+    </div>
+  </section>
+
+  <div class="page-shell hidden" id="main-site">
+    <section id="home-view">
+      <header class="hero">
+        <h1>my favorite mug</h1>
+
+        <button class="primary-button" id="open-form" type="button">upload my mug</button>
+      </header>
+
+      <main>
+        <section class="archive-filter">
+          <p class="filter-label">filter by material</p>
+          <div class="filter-menu">
+            <button class="ghost-button filter-button" type="button">filter</button>
+            <div class="filter-dropdown">
+              <button class="filter-option active" type="button" data-material="">All materials</button>
+              <button class="filter-option" type="button" data-material="ceramic">Ceramic</button>
+              <button class="filter-option" type="button" data-material="glass">Glass</button>
+              <button class="filter-option" type="button" data-material="metal">Metal</button>
+              <button class="filter-option" type="button" data-material="plastic">Plastic</button>
+              <button class="filter-option" type="button" data-material="wood">Wood</button>
+              <button class="filter-option" type="button" data-material="other">Other</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="archive-section" id="archive">
+          <div class="archive-grid" id="archive-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </section>
+
+    <div class="form-modal upload-page hidden" id="upload-page">
+      <div class="form-backdrop" id="form-backdrop"></div>
+      <section class="form-section" id="form-section">
+        <button class="close-button" id="close-form" type="button" aria-label="Close form">close</button>
+        <div class="form-title-wrap">
+          <h2>UPLOAD MY MUG</h2>
+        </div>
+
+        <div class="form-progress">
+          <p class="progress-label" id="progress-label">Photo</p>
+          <div class="progress-bar">
+            <span id="progress-fill"></span>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form id="vessel-form" class="vessel-form" novalidate>
+            <section class="step active" data-step="0" data-label="Photo" data-copy="">
+              <div class="question-group">
+                <label for="vessel-image">Upload a photo of your mug</label>
+                <input id="vessel-image" name="vesselImage" type="file" accept="image/*" required>
+                <p class="file-name" id="selected-file-name">No file chosen</p>
+              </div>
+            </section>
+
+            <section class="step" data-step="1" data-label="Age" data-copy="">
+              <div class="question-group">
+                <label for="age">How old are you?</label>
+                <select id="age" name="age" required>
+                  <option value="">Select age</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="step" data-step="2" data-label="Type" data-copy="">
+              <fieldset class="question-group">
+                <legend>What kind of mug is this?</legend>
+                <div class="option-grid">
+                  <label><input type="radio" name="vesselType" value="mug" required><span>Mug</span></label>
+                  <label><input type="radio" name="vesselType" value="bottle"><span>Bottle</span></label>
+                  <label><input type="radio" name="vesselType" value="tumbler"><span>Tumbler</span></label>
+                  <label><input type="radio" name="vesselType" value="tea cup"><span>Tea cup</span></label>
+                  <label><input type="radio" name="vesselType" value="glass"><span>Glass</span></label>
+                  <label><input type="radio" name="vesselType" value="thermos"><span>Thermos</span></label>
+                  <label><input type="radio" name="vesselType" value="other"><span>Other</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="3" data-label="Material" data-copy="">
+              <fieldset class="question-group">
+                <legend>What is your mug made of?</legend>
+                <div class="option-grid">
+                  <label><input type="checkbox" name="material" value="ceramic" required><span>Ceramic</span></label>
+                  <label><input type="checkbox" name="material" value="glass"><span>Glass</span></label>
+                  <label><input type="checkbox" name="material" value="metal"><span>Metal</span></label>
+                  <label><input type="checkbox" name="material" value="plastic"><span>Plastic</span></label>
+                  <label><input type="checkbox" name="material" value="wood"><span>Wood</span></label>
+                  <label><input type="checkbox" name="material" value="other"><span>Other</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="4" data-label="Upload date" data-copy="">
+              <div class="question-group">
+                <label for="upload-date">When should this mug profile be uploaded?</label>
+                <input id="upload-date" name="uploadDate" type="date" required>
+              </div>
+            </section>
+
+            <section class="step" data-step="5" data-label="Duration" data-copy="">
+              <fieldset class="question-group">
+                <legend>How long have you had this mug?</legend>
+                <div class="option-grid">
+                  <label><input type="radio" name="duration" value="less than a month" required><span>Less than a month</span></label>
+                  <label><input type="radio" name="duration" value="a few months"><span>A few months</span></label>
+                  <label><input type="radio" name="duration" value="1 year"><span>1 year</span></label>
+                  <label><input type="radio" name="duration" value="2-5 years"><span>2-5 years</span></label>
+                  <label><input type="radio" name="duration" value="5+ years"><span>5+ years</span></label>
+                  <label><input type="radio" name="duration" value="forever"><span>Forever</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="6" data-label="Origin" data-copy="">
+              <fieldset class="question-group">
+                <legend>How did you get this mug?</legend>
+                <div class="option-grid">
+                  <label><input type="radio" name="originChoice" value="Bought" required><span>Bought</span></label>
+                  <label><input type="radio" name="originChoice" value="Gifted"><span>Gifted</span></label>
+                  <label><input type="radio" name="originChoice" value="Parents bought it"><span>Parents bought it</span></label>
+                  <label><input type="radio" name="originChoice" value="Found it"><span>Found it</span></label>
+                  <label><input type="radio" name="originChoice" value="Other"><span>Other</span></label>
+                </div>
+              </fieldset>
+              <div class="question-group">
+                <label for="origin-other">Write your own answer</label>
+                <input id="origin-other" name="originOther" type="text" placeholder="">
+              </div>
+            </section>
+
+            <section class="step decision-step" data-step="7" data-label="Choice" data-copy="">
+              <div class="decision-actions">
+                <button type="button" class="ghost-button" id="submit-basic">Submit</button>
+                <button type="button" class="primary-button" id="continue-optional">Continue</button>
+              </div>
+            </section>
+
+            <section class="step" data-step="8" data-label="Routine" data-copy="">
+              <fieldset class="question-group">
+                <legend>When do you reach for your mug the most?</legend>
+                <div class="option-grid">
+                  <label><input type="radio" name="routine" value="early morning"><span>Morning</span></label>
+                  <label><input type="radio" name="routine" value="afternoon pause"><span>Afternoon</span></label>
+                  <label><input type="radio" name="routine" value="late night"><span>Night</span></label>
+                  <label><input type="radio" name="routine" value="all day"><span>All day</span></label>
+                  <label><input type="radio" name="routine" value="when I need comfort"><span>Special occasion</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="9" data-label="Love level" data-copy="">
+              <div class="question-group">
+                <label for="mug-love">How much do you like your mug? <span id="mug-love-value">5</span></label>
+                <input id="mug-love" name="mugLove" type="range" min="1" max="10" value="5">
+              </div>
+            </section>
+
+            <section class="step" data-step="10" data-label="Drink" data-copy="">
+              <fieldset class="question-group">
+                <legend>What do you usually drink from it?</legend>
+                <div class="option-grid">
+                  <label><input type="radio" name="drinkChoice" value="Water"><span>Water</span></label>
+                  <label><input type="radio" name="drinkChoice" value="Coffee"><span>Coffee</span></label>
+                  <label><input type="radio" name="drinkChoice" value="Matcha"><span>Matcha</span></label>
+                  <label><input type="radio" name="drinkChoice" value="Juice"><span>Juice</span></label>
+                  <label><input type="radio" name="drinkChoice" value="Tea"><span>Tea</span></label>
+                  <label><input type="radio" name="drinkChoice" value="Other"><span>Other</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="step" data-step="11" data-label="Memory" data-copy="">
+              <div class="question-group">
+                <label for="memory">If your mug was a movie character what would it be</label>
+                <textarea id="memory" name="memory" rows="5"></textarea>
+              </div>
+            </section>
+
+            <section class="step" data-step="12" data-label="Audio" data-copy="">
+              <div class="question-group">
+                <label>Add a voice note or song for your mug</label>
+                <div class="recorder">
+                  <div class="record-actions">
+                    <button type="button" class="ghost-button" id="start-recording">Start recording</button>
+                    <button type="button" class="ghost-button" id="stop-recording" disabled>Stop recording</button>
+                  </div>
+                  <audio id="audio-playback" controls hidden></audio>
+                  <p class="record-status" id="record-status">Microphone idle.</p>
+                </div>
+              </div>
+              <div class="question-group">
+                <label for="spotify-link">Link a Spotify song instead</label>
+                <input id="spotify-link" name="spotifyLink" type="url" placeholder="https://open.spotify.com/...">
+              </div>
+            </section>
+
+            <section class="step" data-step="13" data-label="Name" data-copy="">
+              <div class="question-group">
+                <label for="mug-name">Name your mug</label>
+                <input id="mug-name" name="mugName" type="text" placeholder="Cup">
+              </div>
+            </section>
+
+            <div class="form-nav">
+              <button type="button" class="ghost-button" id="back-button">Back</button>
+              <div class="form-nav-right">
+                <button type="button" class="ghost-button" id="skip-button">Skip</button>
+                <button type="button" class="primary-button" id="next-button">Next</button>
+                <button type="submit" class="primary-button hidden" id="final-submit">Submit to archive</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="preview-panel">
+            <div class="preview-frame">
+              <img id="image-preview" alt="Uploaded mug preview">
+              <div class="preview-placeholder" id="preview-placeholder">click here to upload</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="profile-modal hidden" id="profile-modal" aria-hidden="true">
+    <div class="profile-modal-backdrop" id="profile-modal-backdrop"></div>
+    <section class="profile-modal-card" role="dialog" aria-modal="true" aria-label="Mug profile">
+      <button class="close-button profile-close-button" id="close-profile" type="button" aria-label="Close profile">close</button>
+      <article class="profile-card" id="profile-card"></article>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
